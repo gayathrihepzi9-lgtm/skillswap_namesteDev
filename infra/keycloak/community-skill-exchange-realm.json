@@ -1,0 +1,52 @@
+{
+  "realm": "community-skill-exchange",
+  "enabled": true,
+  "displayName": "Community Skill Exchange",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "clients": [
+    {
+      "clientId": "community-skill-exchange-frontend",
+      "name": "Community Skill Exchange Frontend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": [
+    {
+      "username": "aisha",
+      "email": "aisha@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Aisha",
+      "lastName": "Khan",
+      "credentials": [{ "type": "password", "value": "Pass123$", "temporary": false }]
+    },
+    {
+      "username": "daniel",
+      "email": "daniel@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Daniel",
+      "lastName": "Brooks",
+      "credentials": [{ "type": "password", "value": "Pass123$", "temporary": false }]
+    },
+    {
+      "username": "mina",
+      "email": "mina@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Mina",
+      "lastName": "Patel",
+      "credentials": [{ "type": "password", "value": "Pass123$", "temporary": false }]
+    }
+  ]
+}
