@@ -31,9 +31,11 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddCors(options =>
 {
+    var frontend = builder.Configuration["FrontendUrl"];
+    var origins = (frontend ?? "http://localhost:3000,http://localhost:5173").Split(',', StringSplitOptions.RemoveEmptyEntries);
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
+        policy.WithOrigins(origins)
               .AllowAnyMethod()
               .AllowAnyHeader();
     });
